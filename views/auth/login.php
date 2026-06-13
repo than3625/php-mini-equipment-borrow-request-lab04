@@ -1,0 +1,27 @@
+<h1>Đăng nhập hệ thống</h1>
+<p>Tài khoản demo: <strong>student@example.com</strong></p>
+<p>Mật khẩu demo: <strong>123456</strong></p>
+
+<form method="post" action="/login" class="card">
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" value="<?= h($old['email'] ?? '') ?>">
+        <?php if (!empty($errors['email'])): ?>
+            <div class="error-text"><?= h($errors['email']) ?></div>
+        <?php endif; ?>
+    </div>
+    <div class="form-group">
+        <label>Mật khẩu:</label>
+        <input type="password" name="password">
+        <?php if (!empty($errors['password'])): ?>
+            <div class="error-text"><?= h($errors['password']) ?></div>
+        <?php endif; ?>
+    </div>
+
+    <div class="form-group">
+        <label><input type="checkbox" name="remember_me" value="1"> Ghi nhớ đăng nhập</label>
+        <small>Lab 04 chỉ giới thiệu rủi ro. Không lưu password trong cookie.</small>
+    </div>
+
+    <button type="submit" class="btn primary">Đăng nhập</button>
+</form>
